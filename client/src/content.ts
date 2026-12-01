@@ -26,9 +26,14 @@ export const SERVICES = [
   { name: 'Supply of Raw Material', note: '' },
 ];
 
+export type Category = 'Residential' | 'Restaurants' | 'Showrooms';
+export const CATEGORIES: Category[] = ['Residential', 'Restaurants', 'Showrooms'];
+
 export interface WorkProject {
   id: string;
   name: string;
+  category: Category;
+  featured?: boolean;
   kind: string;
   tagline: string;
   location: string;
@@ -43,6 +48,7 @@ export const WORK_ARCHITECT = ARCHITECT;
 export const PROJECTS: WorkProject[] = [
   {
     id: 'the-tapri',
+    category: 'Restaurants',
     name: 'The Tapri',
     kind: 'Restaurant Interior Execution',
     tagline: 'Smells Good Feels Good',
@@ -53,6 +59,8 @@ export const PROJECTS: WorkProject[] = [
   },
   {
     id: 'the-meraaki-kitchen',
+    category: 'Restaurants',
+    featured: true,
     name: 'The Meraaki Kitchen',
     kind: 'Restaurant',
     tagline: 'Feeling of Different Architectural Spaces',
@@ -63,6 +71,7 @@ export const PROJECTS: WorkProject[] = [
   },
   {
     id: 'rajat-agarwal-house',
+    category: 'Residential',
     name: 'Rajat Agarwal House',
     kind: 'Residence Interior Execution',
     tagline: 'The Weekend House',
@@ -73,6 +82,7 @@ export const PROJECTS: WorkProject[] = [
   },
   {
     id: 'alok-agarwal-house',
+    category: 'Residential',
     name: 'Alok Agarwal House',
     kind: 'Residence',
     tagline: 'A Perfect Monsoon House',
@@ -83,6 +93,8 @@ export const PROJECTS: WorkProject[] = [
   },
   {
     id: 'pc-totuka-and-sons',
+    category: 'Showrooms',
+    featured: true,
     name: "P C Totuka and Son's",
     kind: 'Showroom Interior Execution',
     tagline: 'A Shining Jewellery Store',
@@ -93,6 +105,8 @@ export const PROJECTS: WorkProject[] = [
   },
   {
     id: 'vijay-lodha-house',
+    category: 'Residential',
+    featured: true,
     name: 'Vijay Lodha House',
     kind: 'Residence Interior Execution',
     tagline: 'A House for a Jeweller with Modern Architecture',
@@ -102,3 +116,6 @@ export const PROJECTS: WorkProject[] = [
     photos: ['lodha-1', 'lodha-2', 'lodha-3', 'lodha-4', 'lodha-5'],
   },
 ];
+
+export const photoSrc = (name: string) => `/images/${name}.jpg`;
+export const findProject = (id: string | undefined) => PROJECTS.find((p) => p.id === id);

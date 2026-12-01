@@ -4,6 +4,8 @@ import { useAuth } from './auth';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Landing from './pages/Landing';
+import Work from './pages/Work';
+import ProjectDetail from './pages/ProjectDetail';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 
@@ -23,6 +25,8 @@ export default function App() {
       <div id="main">
         <Routes>
           <Route path="/" element={<Landing />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/work/:id" element={<ProjectDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<RequireAuth><Dashboard /></RequireAuth>} />
           <Route path="*" element={<Navigate to="/" replace />} />

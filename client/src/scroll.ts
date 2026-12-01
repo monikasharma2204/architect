@@ -1,7 +1,7 @@
 // Smooth scrolling that respects the reduced-motion setting.
 // The sticky header height is handled with CSS scroll-margin-top on each section.
 
-export const SECTION_IDS = ['home', 'about', 'work'] as const;
+export const SECTION_IDS = ['home', 'about', 'featured', 'contact'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 export function prefersReducedMotion() {
