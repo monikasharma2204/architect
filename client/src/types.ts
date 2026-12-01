@@ -1,41 +1,24 @@
-export type Role = 'architect' | 'contractor';
+export type Role = 'admin' | 'client';
 
 export interface User {
   email: string;
   name: string;
-  picture: string | null;
   role: Role;
 }
 
-export interface Site {
+export interface ProjectFile {
+  kind: 'file' | 'link';
   id: string;
   name: string;
+  added: string;
+  size?: number;
+  url?: string;
 }
 
-export interface Section {
+export interface Project {
   id: string;
   name: string;
-}
-
-export interface DrawingFile {
-  id: string;
-  name: string;
-  modified: string;
-  size: number;
-  status: string;
-  mimeType?: string;
-}
-
-export interface Permission {
-  id: string;
-  emailAddress: string;
-  role: string;
-  type: string;
-  displayName?: string;
-}
-
-export interface Assignment {
-  site: Site;
-  section: Section;
-  link: string;
+  location: string | null;
+  latestUpdate: { text: string; date: string } | null;
+  files: ProjectFile[];
 }

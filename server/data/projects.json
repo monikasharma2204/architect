@@ -1,0 +1,11 @@
+{
+  "_help": "Add a project by copying one entry. 'clients' lists the Google accounts allowed to see it (lowercase emails). 'latestUpdate' is shown at the top of the project: { \"text\": \"...\", \"date\": \"YYYY-MM-DD\" }.",
+  "projects": [
+    { "id": "the-tapri", "name": "The Tapri", "location": "C-Scheme", "clients": [], "latestUpdate": null },
+    { "id": "the-meraaki-kitchen", "name": "The Meraaki Kitchen", "location": "Civil Lines", "clients": [], "latestUpdate": null },
+    { "id": "rajat-agarwal-house", "name": "Rajat Agarwal House", "location": "NRI Colony", "clients": [], "latestUpdate": null },
+    { "id": "alok-agarwal-house", "name": "Alok Agarwal House", "location": "Gujar ki Thadi, Jaipur", "clients": [], "latestUpdate": null },
+    { "id": "pc-totuka-and-sons", "name": "P C Totuka and Son's", "location": "C-Scheme", "clients": [], "latestUpdate": null },
+    { "id": "vijay-lodha-house", "name": "Vijay Lodha House", "location": "Tilak Nagar", "clients": [], "latestUpdate": null }
+  ]
+}

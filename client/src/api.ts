@@ -1,5 +1,3 @@
-import type { DrawingFile } from './types';
-
 export class ApiError extends Error {
   status: number;
   constructor(message: string, status: number) {
@@ -25,72 +23,30 @@ export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: 'POST', body: body === undefined ? undefined : JSON.stringify(body) }),
-  patch: <T>(path: string, body: unknown) => request<T>(path, { method: 'PATCH', body: JSON.stringify(body) }),
-  del: <T>(path: string) => request<T>(path, { method: 'DELETE' }),
 };
 
-// Upload with real progress events (fetch cannot report upload progress).
-export function uploadDrawing(
-  siteId: string,
-  sectionId: string,
-  file: File,
-  onProgress: (percent: number) => void
-): Promise<DrawingFile> {
+// fetch() cannot report upload progress, so file uploads use XMLHttpRequest.
+export function uploadFile<T>(path: string, file: File, onProgress: (percent: number) => void): Promise<T> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', `/api/sites/${siteId}/sections/${sectionId}/files`);
+    xhr.open('POST', path);
     xhr.withCredentials = true;
-
-    xhr.upload.onprogress = (event) => {
-      if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
     };
-
     xhr.onload = () => {
+      let body: { error?: string } = {};
       try {
-        const body = JSON.parse(xhr.responseText || '{}');
-        if (xhr.status >= 200 && xhr.status < 300) resolve(body.file as DrawingFile);
-        else reject(new ApiError(body.error || 'Upload failed', xhr.status));
+        body = JSON.parse(xhr.responseText);
       } catch {
-        reject(new ApiError('Upload failed', xhr.status));
+        /* non-JSON error body */
       }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(body as T);
+      else reject(new ApiError(body.error || `Upload failed (${xhr.status})`, xhr.status));
     };
-    xhr.onerror = () => reject(new ApiError('Upload failed', 0));
-
+    xhr.onerror = () => reject(new ApiError('Network problem. Check your connection and try again.', 0));
     const form = new FormData();
     form.append('file', file);
     xhr.send(form);
   });
-}
-
-export function replaceDrawing(fileId: string, file: File): Promise<DrawingFile> {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', `/api/files/${fileId}/replace`);
-    xhr.withCredentials = true;
-    xhr.onload = () => {
-      try {
-        const body = JSON.parse(xhr.responseText || '{}');
-        if (xhr.status >= 200 && xhr.status < 300) resolve(body.file as DrawingFile);
-        else reject(new ApiError(body.error || 'Replace failed', xhr.status));
-      } catch {
-        reject(new ApiError('Replace failed', xhr.status));
-      }
-    };
-    xhr.onerror = () => reject(new ApiError('Replace failed', 0));
-    const form = new FormData();
-    form.append('file', file);
-    xhr.send(form);
-  });
-}
-
-export function formatSize(bytes: number): string {
-  if (!bytes) return '—';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-export function formatDate(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }

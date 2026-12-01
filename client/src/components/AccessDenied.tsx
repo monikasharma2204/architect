@@ -1,19 +1,11 @@
-import { Link } from 'react-router-dom';
-
-export default function AccessDenied() {
+export default function AccessDenied({ message }: { message?: string }) {
   return (
-    <main className="access-denied">
-      <div className="access-denied-card">
-        <p className="eyebrow">Restricted</p>
-        <h1>Access denied</h1>
-        <p>
-          This section has not been shared with your Google account. If you believe you should have access, ask the
-          architect to grant it to your signed-in email.
-        </p>
-        <Link to="/dashboard" className="btn btn-solid">
-          Back to dashboard
-        </Link>
-      </div>
-    </main>
+    <div className="state-card" role="alert">
+      <h2>Access denied</h2>
+      <p>
+        {message ||
+          "You do not have access to this project. Ask Aditya Construction to share it with your Google account."}
+      </p>
+    </div>
   );
 }
