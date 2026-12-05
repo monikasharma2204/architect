@@ -94,7 +94,7 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: IS_PROD ? "none" : "lax",
       secure: IS_PROD,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     },
