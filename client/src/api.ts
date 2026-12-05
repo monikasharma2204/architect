@@ -5,9 +5,12 @@ export class ApiError extends Error {
     this.status = status;
   }
 }
-
+const base_url = import.meta.env.VITE_API_BASE_URL || '';
+console.log(base_url , "from api")
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(path, {
+
+  console.log(base_url  +path)
+  const res = await fetch(base_url + path, {
     credentials: 'include',
     headers: options.body && !(options.body instanceof FormData) ? { 'Content-Type': 'application/json' } : undefined,
     ...options,
