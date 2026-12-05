@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ABOUT_STORY, COMPANY, PROJECTS, QUOTE, SERVICES } from "../content";
+import BrandName from "../components/BrandName";
 import { observeReveals, scrollToSection } from "../scroll";
 import Photo from "../components/Photo";
 import ProjectCard from "../components/ProjectCard";
@@ -74,7 +75,7 @@ export default function Landing() {
         <p className="hero-credit">Illustrative image</p>
         <div className="hero-content fade-in">
           <p className="eyebrow">{COMPANY.tagline}</p>
-          <h1>{COMPANY.name}</h1>
+          <h1><BrandName /></h1>
           <p className="hero-intro">
             Civil construction, interior execution and project management for
             homes, restaurants and showrooms, since 1996.

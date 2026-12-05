@@ -96,7 +96,7 @@ section[tabindex='-1']:focus { outline: none; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28, 16, 8, 0.82) 0%, rgba(28, 16, 8, 0.55) 40%, rgba(28, 16, 8, 0.15) 100%); }
 .hero-content { position: relative; width: min(1180px, 100% - 48px); margin: 0 auto; padding: 0 0 clamp(48px, 9vh, 96px); }
 .hero .eyebrow { color: rgba(255, 250, 240, 0.85); }
-.hero h1 { max-width: 14ch; margin-bottom: 20px; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
+.hero h1 { max-width: 14ch; margin-bottom: 20px; line-height: 0.92; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
 .hero-intro { max-width: 40ch; font-size: clamp(1.05rem, 2.2vw, 1.3rem); margin-bottom: 32px; }
 .hero .btn-solid { background: #fffaf0; color: var(--ink); border-color: #fffaf0; }
 .hero .btn-solid:hover { background: var(--bg); border-color: var(--bg); color: var(--ink); }
@@ -513,3 +513,10 @@ a.section-main:hover strong { text-decoration: underline; text-underline-offset:
   .hero-image { animation: none; }
   .card-tag { opacity: 1; transform: none; }
 }
+
+/* Brand flourish: the final "s" of Constructions is oversized */
+.brand-s { font-size: 2rem; line-height: 1; }
+/* Hero: the owner asked for a really big s - 8rem, kept inside the line */
+/* The owner wants the S huge (18rem). line-height: 0 keeps the line box small
+   so the two title lines stay close even with the giant letter. */
+.hero h1 .brand-s { font-size: 25rem; line-height: 0; vertical-align: baseline; }

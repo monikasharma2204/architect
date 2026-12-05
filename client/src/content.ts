@@ -2,7 +2,7 @@
 // ("Aditya Construction.pdf"). Nothing here is added beyond that document.
 
 export const COMPANY = {
-  name: 'Aditya Construction',
+  name: 'Aditya Constructions',
   tagline: 'Always dedicated and devoted',
   address: '101H, A Block Extension, Mahal Yojna, Jagatpura, Jaipur',
   email: 'jainravi39@gmail.com',

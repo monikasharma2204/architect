@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { COMPANY } from '../content';
+import BrandName from './BrandName';
 import { SECTION_IDS, scrollToSection, type SectionId } from '../scroll';
 
 export default function Header() {
@@ -67,7 +67,7 @@ export default function Header() {
     <header className="site-header">
       <div className="header-inner">
         <a href="/" className="brand" onClick={go('home')}>
-          {COMPANY.name}
+          <BrandName />
         </a>
         <button
           className="menu-toggle"
