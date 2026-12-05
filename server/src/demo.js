@@ -1,192 +1,157 @@
-// Demo mode: an in-memory stand-in for Google Drive so the whole product can
-// be previewed before Google Cloud credentials are connected. Everything the
-// UI shows in demo mode is sample data, and the UI labels it as such.
-//
-// Demo personas:
-//   architect@studiomira.demo    -> architect (admin) dashboard
-//   electrician@brightwire.demo  -> contractor, sees Site A / Electrical
-//   plumber@clearflow.demo       -> contractor, sees Site A / Plumbing
+// Demo backend: same interface as the Google Drive backend, but stores
+// metadata in data/demo-data.json and uploaded bytes in data/demo-uploads/.
+// Used only when GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are missing, so the
+// whole workflow can be previewed without any Google setup. Everything in
+// this mode is sample data and the UI says so.
 
-import { findSite, findSection } from './config.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
+const DEMO_FILE = path.join(DATA_DIR, 'demo-data.json');
+const UPLOAD_DIR = path.join(DATA_DIR, 'demo-uploads');
 
 export const DEMO_PERSONAS = [
   {
-    email: 'architect@studiomira.demo',
-    name: 'Mira Rao',
-    role: 'architect',
-    blurb: 'Architect - full admin dashboard',
+    email: 'owner@demo.adityaconstruction',
+    name: 'Ravi Jain (demo owner)',
+    role: 'admin',
+    blurb: 'Admin - manages every site, section, file and access grant',
   },
   {
-    email: 'electrician@brightwire.demo',
-    name: 'Dev Patel',
+    email: 'electrician@demo.adityaconstruction',
+    name: 'Dev Patel (demo contractor)',
     role: 'contractor',
-    blurb: 'Electrician - sees Site A / Electrical only',
-  },
-  {
-    email: 'plumber@clearflow.demo',
-    name: 'Ana Torres',
-    role: 'contractor',
-    blurb: 'Plumber - sees Site A / Plumbing only',
+    blurb: 'Contractor - sees Site A / Electrical only',
   },
 ];
 
-let seq = 1;
-const nextId = () => `demo-file-${seq++}`;
+const DEMO_ADMIN_EMAILS = ['owner@demo.adityaconstruction'];
 
-// files: "siteId/sectionId" -> drawing[]
-const files = new Map();
-// access: "siteId/sectionId" -> Set of contractor emails
-const access = new Map();
+export const isDemoAdmin = (email) => DEMO_ADMIN_EMAILS.includes((email || '').toLowerCase());
 
-function key(siteId, sectionId) {
-  return `${siteId}/${sectionId}`;
+function daysAgo(n, h = 0) {
+  return new Date(Date.now() - n * 86400000 - h * 3600000).toISOString();
 }
 
-function demoContent(siteId, sectionId, name) {
-  const site = findSite(siteId)?.name || siteId;
-  const section = findSection(sectionId)?.name || sectionId;
-  return [
-    'STUDIO MIRA - DEMO DRAWING',
-    '',
-    `File: ${name}`,
-    `Location: ${site} / ${section}`,
-    '',
-    'This is sample content served by demo mode.',
-    'Connect Google credentials to store and serve real drawings from Google Drive.',
-  ].join('\n');
-}
+function seedMeta() {
+  const secPlumbing = { id: 'sec_demo_plumbing', siteId: 'site-a', name: 'Plumbing', description: 'Water supply and drainage drawings', createdAt: daysAgo(30), createdBy: DEMO_ADMIN_EMAILS[0], trashedAt: null, folderId: null };
+  const secElectrical = { id: 'sec_demo_electrical', siteId: 'site-a', name: 'Electrical', description: 'Lighting and wiring plans', createdAt: daysAgo(28), createdBy: DEMO_ADMIN_EMAILS[0], trashedAt: null, folderId: null };
+  const secStructural = { id: 'sec_demo_structural', siteId: 'site-b', name: 'Structural', description: 'Foundation and framing drawings', createdAt: daysAgo(20), createdBy: DEMO_ADMIN_EMAILS[0], trashedAt: null, folderId: null };
 
-function seedFile(siteId, sectionId, name, daysAgo, sizeKb) {
-  const k = key(siteId, sectionId);
-  if (!files.has(k)) files.set(k, []);
-  files.get(k).push({
-    id: nextId(),
-    name,
-    modified: new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000).toISOString(),
-    size: sizeKb * 1024,
-    mimeType: name.endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream',
-    status: 'Uploaded',
-    content: demoContent(siteId, sectionId, name),
-  });
-}
+  const demoNote = (name) =>
+    [
+      'ADITYA CONSTRUCTION - DEMO FILE',
+      '',
+      `File: ${name}`,
+      '',
+      'This is sample content from demo mode.',
+      'Connect Google credentials and the uploaded bytes are the real file.',
+    ].join('\n');
 
-function seedAccess(siteId, sectionId, emails) {
-  access.set(key(siteId, sectionId), new Set(emails));
-}
+  const files = [
+    {
+      id: 'fil_demo_plumbing_layout',
+      sectionId: secPlumbing.id,
+      createdAt: daysAgo(14),
+      createdBy: DEMO_ADMIN_EMAILS[0],
+      trashedAt: null,
+      lastReplacedAt: null,
+      versions: [
+        { n: 1, name: 'plumbing-layout.pdf', ref: 'demo_plumbing_layout_v1.txt', size: 482113, mimeType: 'application/pdf', uploadedAt: daysAgo(14), uploadedBy: DEMO_ADMIN_EMAILS[0] },
+        { n: 2, name: 'plumbing-layout-revised.pdf', ref: 'demo_plumbing_layout_v2.txt', size: 496002, mimeType: 'application/pdf', uploadedAt: daysAgo(3), uploadedBy: DEMO_ADMIN_EMAILS[0] },
+      ],
+    },
+    {
+      id: 'fil_demo_lighting',
+      sectionId: secElectrical.id,
+      createdAt: daysAgo(6),
+      createdBy: DEMO_ADMIN_EMAILS[0],
+      trashedAt: null,
+      lastReplacedAt: null,
+      versions: [
+        { n: 1, name: 'lighting-plan.pdf', ref: 'demo_lighting_plan_v1.txt', size: 511488, mimeType: 'application/pdf', uploadedAt: daysAgo(6), uploadedBy: DEMO_ADMIN_EMAILS[0] },
+      ],
+    },
+    {
+      id: 'fil_demo_foundation',
+      sectionId: secStructural.id,
+      createdAt: daysAgo(12),
+      createdBy: DEMO_ADMIN_EMAILS[0],
+      trashedAt: null,
+      lastReplacedAt: null,
+      versions: [
+        { n: 1, name: 'foundation-plan.pdf', ref: 'demo_foundation_plan_v1.txt', size: 705331, mimeType: 'application/pdf', uploadedAt: daysAgo(12), uploadedBy: DEMO_ADMIN_EMAILS[0] },
+      ],
+    },
+  ];
 
-seedFile('site-a', 'plumbing', 'Plumbing-Layout-R2.pdf', 2, 482);
-seedFile('site-a', 'plumbing', 'Drainage-Details-R1.pdf', 9, 358);
-seedFile('site-a', 'electrical', 'Lighting-Plan-R3.pdf', 1, 511);
-seedFile('site-a', 'electrical', 'Wiring-Schedule-R1.pdf', 6, 274);
-seedFile('site-a', 'interior', 'Joinery-Elevations-R1.pdf', 4, 640);
-seedFile('site-b', 'structural', 'Foundation-Plan-R2.pdf', 12, 705);
-
-seedAccess('site-a', 'electrical', ['electrician@brightwire.demo']);
-seedAccess('site-a', 'plumbing', ['plumber@clearflow.demo']);
-
-export function demoUser(email) {
-  return DEMO_PERSONAS.find((p) => p.email === email) || null;
-}
-
-export function listFiles(siteId, sectionId) {
-  return (files.get(key(siteId, sectionId)) || []).map(({ content, ...rest }) => rest);
-}
-
-export function uploadFile(siteId, sectionId, file) {
-  const k = key(siteId, sectionId);
-  if (!files.has(k)) files.set(k, []);
-  const drawing = {
-    id: nextId(),
-    name: file.originalname,
-    modified: new Date().toISOString(),
-    size: file.size,
-    mimeType: file.mimetype || 'application/octet-stream',
-    status: 'Uploaded',
-    content: demoContent(siteId, sectionId, file.originalname),
-  };
-  files.get(k).push(drawing);
-  const { content, ...rest } = drawing;
-  return rest;
-}
-
-function findDrawing(fileId) {
-  for (const [k, list] of files) {
-    const idx = list.findIndex((f) => f.id === fileId);
-    if (idx !== -1) return { k, idx, drawing: list[idx] };
-  }
-  return null;
-}
-
-export function renameFile(fileId, name) {
-  const found = findDrawing(fileId);
-  if (!found) return null;
-  found.drawing.name = name;
-  found.drawing.modified = new Date().toISOString();
-  const { content, ...rest } = found.drawing;
-  return rest;
-}
-
-export function replaceFile(fileId, file) {
-  const found = findDrawing(fileId);
-  if (!found) return null;
-  found.drawing.modified = new Date().toISOString();
-  found.drawing.size = file.size;
-  found.drawing.mimeType = file.mimetype || found.drawing.mimeType;
-  const [siteId, sectionId] = found.k.split('/');
-  found.drawing.content = demoContent(siteId, sectionId, found.drawing.name);
-  const { content, ...rest } = found.drawing;
-  return rest;
-}
-
-export function trashFile(fileId) {
-  const found = findDrawing(fileId);
-  if (!found) return false;
-  files.get(found.k).splice(found.idx, 1);
-  return true;
-}
-
-export function getFileForDownload(fileId) {
-  const found = findDrawing(fileId);
-  if (!found) return null;
   return {
-    name: found.drawing.name,
-    mimeType: found.drawing.mimeType,
-    body: found.drawing.content,
+    version: 1,
+    demo: true,
+    sections: [secPlumbing, secElectrical, secStructural],
+    files,
+    access: { [secElectrical.id]: ['electrician@demo.adityaconstruction'] },
+    _notes: files.flatMap((f) => f.versions.map((v) => [v.ref, demoNote(v.name)])),
   };
 }
 
-export function grantAccess(siteId, sectionId, email) {
-  const k = key(siteId, sectionId);
-  if (!access.has(k)) access.set(k, new Set());
-  access.get(k).add(email.toLowerCase());
-  return { id: `perm-${email.toLowerCase()}`, emailAddress: email.toLowerCase(), role: 'reader', type: 'user' };
-}
-
-export function listAccess(siteId, sectionId) {
-  const set = access.get(key(siteId, sectionId)) || new Set();
-  return [...set].map((email) => ({ id: `perm-${email}`, emailAddress: email, role: 'reader', type: 'user' }));
-}
-
-export function revokeAccess(siteId, sectionId, permissionId) {
-  const set = access.get(key(siteId, sectionId));
-  if (!set) return;
-  const email = permissionId.replace(/^perm-/, '');
-  set.delete(email);
-}
-
-export function contractorCanRead(siteId, sectionId, email) {
-  const set = access.get(key(siteId, sectionId));
-  return !!set && set.has((email || '').toLowerCase());
-}
-
-// Every site/section a contractor can currently read.
-export function contractorAssignments(email) {
-  const result = [];
-  for (const [k, set] of access) {
-    if (set.has((email || '').toLowerCase())) {
-      const [siteId, sectionId] = k.split('/');
-      result.push({ siteId, sectionId });
-    }
+export class DemoBackend {
+  ready() {
+    return { connected: true, email: null, demo: true };
   }
-  return result;
+
+  async loadMeta() {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    let meta;
+    try {
+      meta = JSON.parse(fs.readFileSync(DEMO_FILE, 'utf8'));
+    } catch {
+      meta = seedMeta();
+      this.writeMeta(meta);
+    }
+    // Materialise seeded demo content on disk (stored in the JSON so one file
+    // carries the whole seed).
+    for (const [ref, content] of meta._notes || []) {
+      const p = path.join(UPLOAD_DIR, ref);
+      if (!fs.existsSync(p)) fs.writeFileSync(p, content, { mode: 0o600 });
+    }
+    return meta;
+  }
+
+  writeMeta(meta) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmp = DEMO_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(meta, null, 2));
+    fs.renameSync(tmp, DEMO_FILE);
+  }
+
+  async saveMeta(meta) {
+    this.writeMeta(meta);
+  }
+
+  async uploadToSection(section, file) {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    const ref = `upload_${crypto.randomBytes(9).toString('hex')}`;
+    fs.writeFileSync(path.join(UPLOAD_DIR, ref), file.buffer, { mode: 0o600 });
+    return { ref, size: file.buffer.length };
+  }
+
+  async renameRemote() {
+    // Demo refs are random ids; the display name lives in the metadata only.
+  }
+
+  async renameSectionFolder() {}
+
+  async fetchFile(ref) {
+    if (!/^[a-z0-9_]+$/i.test(ref)) {
+      const err = new Error('File not found');
+      err.status = 404;
+      throw err;
+    }
+    return fs.createReadStream(path.join(UPLOAD_DIR, ref));
+  }
 }

@@ -3,3 +3,10 @@ dist/
 .env
 .folder-registry.json
 *.log
+
+# Private runtime data - never commit these
+server/data/owner-token.json
+server/data/demo-data.json
+server/data/demo-uploads/
+server/data/store.json
+server/data/uploads/

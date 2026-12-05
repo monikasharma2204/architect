@@ -16,3 +16,27 @@ export function scrollToSection(id: string) {
   el.focus({ preventScroll: true });
   return true;
 }
+
+// Scroll-in animations: elements with class "reveal" fade and rise into view
+// as they enter the viewport. With reduced motion (or no IntersectionObserver)
+// everything is simply visible. Returns a cleanup function.
+export function observeReveals(root: ParentNode): () => void {
+  const els = root.querySelectorAll('.reveal');
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-visible'));
+    return () => {};
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  els.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}

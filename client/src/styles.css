@@ -1,8 +1,8 @@
-/* Aditya Construction: warm sand (#f4ddb2) with espresso text */
+/* Aditya Construction: light cream (#f7efdc) with espresso text */
 
 :root {
-  --bg: #f4ddb2;
-  --surface: #fbf4e4;
+  --bg: #f7efdc;
+  --surface: #fdf8ec;
   --ink: #2b1c12;
   --ink-soft: #5e4a38;
   --line: rgba(43, 28, 18, 0.18);
@@ -25,7 +25,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -64,7 +64,7 @@ section[tabindex='-1']:focus { outline: none; }
 .btn-link { background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--accent); }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: rgba(244, 221, 178, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: rgba(247, 239, 220, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .header-inner { height: 100%; width: min(1180px, 100% - 48px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; text-decoration: none; letter-spacing: 0.01em; }
 .main-nav { display: flex; gap: 6px; }
@@ -210,7 +210,7 @@ td.actions { text-align: right; white-space: nowrap; }
 .project-facts dd { margin: 2px 0 0; }
 
 /* ---- Redesign: navbar ---- */
-.site-header { background: rgba(244, 221, 178, 0.92); }
+.site-header { background: rgba(247, 239, 220, 0.92); }
 .brand { font-size: 1.7rem; }
 .main-nav { align-items: center; }
 .main-nav a { position: relative; }
@@ -358,3 +358,158 @@ td.actions { text-align: right; white-space: nowrap; }
 
 .services-title { margin-top: 0; }
 .service-photo { background: #fff; }
+
+/* ===== Private area: Project Login dashboards ===== */
+:root {
+  --green: #55684c;
+  --green-dark: #42533b;
+}
+
+.dash { font-size: 16px; }
+.dash h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.dash-h2 { font-size: 1.6rem; margin: 0 0 14px; }
+
+.btn-green { background: var(--green); border-color: var(--green); color: #fffdf5; }
+.btn-green:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fffdf5; }
+.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn-danger:hover { background: var(--danger); color: #fffdf5; }
+.btn-small { min-height: 36px; padding: 0 14px; font-size: 0.85rem; }
+
+.account-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 18px; margin-bottom: 28px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.account-id { margin: 0; font-size: 0.95rem; }
+.account-actions { display: flex; gap: 8px; }
+
+.breadcrumb { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; font-size: 0.95rem; color: var(--ink-soft); }
+.breadcrumb a { text-decoration: none; text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumb a:hover { color: var(--ink); }
+
+.dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.dash-head p { margin: 6px 0 0; }
+
+.site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.site-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 22px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s;
+}
+.site-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.site-name { font-family: var(--serif); font-size: 1.5rem; }
+.site-count { color: var(--ink-soft); font-size: 0.9rem; }
+.site-desc { color: var(--ink-soft); font-size: 0.9rem; }
+.site-open { margin-top: 8px; font-size: 0.9rem; font-weight: 600; color: var(--green); }
+
+.section-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.section-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px;
+}
+.section-row-file { align-items: flex-start; }
+.section-main { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: inherit; min-width: 200px; flex: 1; }
+a.section-main:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.section-main strong { font-size: 1.1rem; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.dash-form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+.dash-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 500; }
+.dash-form input:not([type='file']) {
+  font: inherit; padding: 11px 14px; border: 1px solid var(--line); border-radius: 6px;
+  background: #fffdf7; color: var(--ink);
+}
+.dash-form input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.dash-form-inline { margin-bottom: 0; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+  background: rgba(43, 28, 18, 0.45); padding: 24px;
+}
+.confirm-panel { max-width: 460px; width: 100%; }
+
+.file-table th, .file-table td { padding: 12px 10px; }
+.file-name a { font-weight: 500; text-underline-offset: 3px; }
+.file-sub { display: block; font-size: 0.82rem; }
+.file-table .actions .btn { margin: 2px 0 2px 6px; }
+.rename-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rename-row input { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf7; min-width: 220px; }
+
+.history-panel, .access-panel, .connect-drive { margin-top: 28px; }
+.history-summary { font-size: 0.9rem; color: var(--ink-soft); }
+.history-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.history-list li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font-size: 0.95rem; }
+.history-rev { font-weight: 600; min-width: 28px; }
+.history-name { word-break: break-all; }
+.history-date { color: var(--ink-soft); font-size: 0.88rem; }
+.tag-current { border-color: var(--green); color: var(--green); }
+.history-replace { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.access-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.access-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.access-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.access-add input { font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf7; min-width: 240px; flex: 1; }
+
+.login-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin-top: 18px; }
+.login-actions .muted { margin-top: 8px; }
+
+.trash-history { flex-basis: 100%; margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .file-table thead { display: none; }
+  .file-table, .file-table tbody, .file-table tr, .file-table td { display: block; width: 100%; }
+  .file-table tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .file-table td { border: 0; padding: 4px 0; }
+  .file-table .actions { text-align: left; }
+}
+
+/* ---- Dec 5 polish: lighter cream, scroll reveals, creative work grid ---- */
+
+/* Scroll-in animation. Elements start hidden and rise into view. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hero: gentle slow zoom on the photo + a highlight strip under the CTA */
+@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+.hero-image { animation: hero-drift 24s ease-out both; }
+.hero-stats {
+  list-style: none; display: flex; gap: 28px; flex-wrap: wrap; margin: 34px 0 0; padding: 18px 0 0;
+  border-top: 1px solid rgba(255, 250, 240, 0.35); max-width: 560px;
+}
+.hero-stats li { font-size: 0.85rem; color: rgba(255, 250, 240, 0.85); }
+.hero-stats strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.5rem; color: #fffaf0; line-height: 1.1; }
+
+/* Project cards: number badge + tagline that sweeps up on hover */
+.card-photo { position: relative; }
+.card-num {
+  position: absolute; top: 10px; left: 12px; z-index: 1;
+  font: 500 0.78rem var(--sans); letter-spacing: 0.12em; color: #fffaf0;
+  background: rgba(28, 16, 8, 0.55); padding: 3px 10px; border-radius: 999px;
+}
+.card-tag {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 26px 18px 14px;
+  font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.25; color: #fffaf0;
+  background: linear-gradient(to top, rgba(28, 16, 8, 0.78), transparent);
+  opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.card:hover .card-tag, .card:focus-visible .card-tag { opacity: 1; transform: none; }
+
+/* Our Work: editorial grid - the first project spans two columns */
+@media (min-width: 961px) {
+  .card-grid.creative > .reveal:first-child { grid-column: span 2; }
+  .card-grid.creative > .reveal:first-child .card-photo { aspect-ratio: 21 / 10; }
+}
+.work-meta { margin: 6px 0 0; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Professional reading sizes */
+.about-text .lead { font-size: 1.45rem; }
+.page-lead { font-size: 1.05rem; }
+.card-body h3 { font-size: 1.55rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-image { animation: none; }
+  .card-tag { opacity: 1; transform: none; }
+}

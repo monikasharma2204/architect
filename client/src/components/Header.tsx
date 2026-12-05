@@ -61,7 +61,7 @@ export default function Header() {
   const homeActive = onLanding && active === 'home';
   const aboutActive = onLanding && active !== 'home';
   const workActive = location.pathname.startsWith('/work');
-  const dashboardActive = location.pathname === '/dashboard' || location.pathname === '/login';
+  const dashboardActive = location.pathname.startsWith('/dashboard') || location.pathname === '/login';
 
   return (
     <header className="site-header">
@@ -88,8 +88,8 @@ export default function Header() {
           <Link to="/work" aria-current={workActive ? 'page' : undefined} className={workActive ? 'is-active' : ''}>
             Our Work
           </Link>
-          <Link to="/dashboard" aria-current={dashboardActive ? 'page' : undefined} className={`nav-cta ${dashboardActive ? 'is-active' : ''}`}>
-            Client Dashboard
+          <Link to="/login" aria-current={dashboardActive ? 'page' : undefined} className={`nav-cta ${dashboardActive ? 'is-active' : ''}`}>
+            Project Login
           </Link>
         </nav>
       </div>

@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ABOUT_STORY, COMPANY, PROJECTS, QUOTE, SERVICES } from "../content";
-import { scrollToSection } from "../scroll";
+import { observeReveals, scrollToSection } from "../scroll";
 import Photo from "../components/Photo";
 import ProjectCard from "../components/ProjectCard";
 
@@ -53,7 +53,11 @@ function HeroImage() {
 
 export default function Landing() {
   const location = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
   const featured = PROJECTS.filter((p) => p.featured);
+
+  // Scroll-in animations for everything marked .reveal below.
+  useEffect(() => observeReveals(mainRef.current ?? document), []);
 
   // Arriving from another route with /#about: jump to that section.
   useEffect(() => {
@@ -63,7 +67,7 @@ export default function Landing() {
   }, [location.hash, location.key]);
 
   return (
-    <main>
+    <main ref={mainRef}>
       <section id="home" className="hero" tabIndex={-1} aria-label="Home">
         <HeroImage />
         <div className="hero-shade" />
@@ -78,6 +82,17 @@ export default function Landing() {
           <Link className="btn btn-solid btn-lg" to="/work">
             View Our Work
           </Link>
+          <ul className="hero-stats" aria-label="Company highlights">
+            <li>
+              <strong>Since 1996</strong> 30 years of work
+            </li>
+            <li>
+              <strong>{PROJECTS.length} projects</strong> showcased
+            </li>
+            <li>
+              <strong>Jaipur</strong> and around
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -88,7 +103,7 @@ export default function Landing() {
         aria-labelledby="about-title"
       >
         <div className="container about-grid">
-          <div className="about-text">
+          <div className="about-text reveal">
             <p className="eyebrow">Since 1996</p>
             <h2 id="about-title">About Us</h2>
             {ABOUT_STORY.map((t, i) => (
@@ -97,7 +112,7 @@ export default function Landing() {
               </p>
             ))}
           </div>
-          <figure className="about-photo">
+          <figure className="about-photo reveal">
             <Photo
               src="/images/about.jpg"
               alt="A living room with a slatted timber wall and large windows, Rajat Agarwal House"
@@ -106,19 +121,19 @@ export default function Landing() {
           </figure>
         </div>
         <div className="container">
-          <blockquote className="pull-quote">
+          <blockquote className="pull-quote reveal">
             <p>&ldquo;{QUOTE.text}&rdquo;</p>
             <footer>{QUOTE.by}</footer>
           </blockquote>
         </div>
-        <div className="container">
+        <div className="container reveal">
           <p className="eyebrow">What we do</p>
           <h3 className="services-title">Our Services</h3>
           <ul className="services">
             {SERVICES.map((s, i) => {
               const ph = SERVICE_PHOTOS[s.name];
               return (
-                <li key={s.name}>
+                <li key={s.name} className="reveal" style={{ transitionDelay: `${i * 80}ms` }}>
                   {ph && (
                     <div className="service-photo">
                       <Photo src={ph.src} alt={ph.alt} />
@@ -145,7 +160,7 @@ export default function Landing() {
         aria-labelledby="featured-title"
       >
         <div className="container">
-          <div className="featured-head">
+          <div className="featured-head reveal">
             <div>
               <p className="eyebrow">Showcase Projects</p>
               <h2 id="featured-title">Featured Work</h2>
@@ -155,8 +170,10 @@ export default function Landing() {
             </Link>
           </div>
           <div className="card-grid">
-            {featured.map((p) => (
-              <ProjectCard key={p.id} project={p} />
+            {featured.map((p, i) => (
+              <div key={p.id} className="reveal" style={{ transitionDelay: `${i * 90}ms` }}>
+                <ProjectCard project={p} number={PROJECTS.indexOf(p) + 1} />
+              </div>
             ))}
           </div>
         </div>
@@ -169,7 +186,7 @@ export default function Landing() {
         aria-labelledby="contact-title"
       >
         <div className="container">
-          <div className="contact">
+          <div className="contact reveal">
             <h3 id="contact-title">Get in touch with us</h3>
             <div className="contact-grid">
               <div>
